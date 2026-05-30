@@ -6,6 +6,7 @@ struct DayTimelineView: View {
 
     private let leftLabelWidth: CGFloat = 58
     private let rightLabelWidth: CGFloat = 54
+    private let currentClockAnchorID = "current-clock-anchor"
 
     var body: some View {
         VStack(spacing: 0) {
@@ -16,6 +17,7 @@ struct DayTimelineView: View {
             GeometryReader { geometry in
                 let hourHeight = AppConstants.hourHeight(for: settingsStore.popoverSize.height)
                 let timelineHeight = hourHeight * 24
+                let currentClockAnchorY = currentClockAnchorY(hourHeight: hourHeight, timelineHeight: timelineHeight)
                 let eventAreaWidth = max(0, geometry.size.width - leftLabelWidth - rightLabelWidth)
                 let layouts = TimelineLayoutEngine(
                     hourHeight: hourHeight,
@@ -37,16 +39,10 @@ struct DayTimelineView: View {
                                         .offset(x: layout.x, y: layout.y)
                                 }
 
-                                if DateHelpers.isSameDay(model.selectedDay, Date()) {
-                                    CurrentTimeLineView(hourHeight: hourHeight, width: eventAreaWidth)
-                                }
+                                CurrentTimeLineView(hourHeight: hourHeight, width: eventAreaWidth)
 
-                                ForEach(0..<24, id: \.self) { hour in
-                                    Color.clear
-                                        .frame(width: 1, height: 1)
-                                        .offset(y: CGFloat(hour) * hourHeight)
-                                        .id(hourAnchorID(hour))
-                                }
+                                CurrentClockScrollAnchor(y: currentClockAnchorY, id: currentClockAnchorID)
+                                    .frame(width: eventAreaWidth, height: timelineHeight, alignment: .topLeading)
                             }
                             .frame(width: eventAreaWidth, height: timelineHeight, alignment: .topLeading)
 
@@ -57,7 +53,7 @@ struct DayTimelineView: View {
                     .onAppear {
                         scrollToCurrentClock(proxy)
                     }
-                    .onChange(of: model.selectedDay) {
+                    .onChange(of: model.timelineScrollRequest) {
                         scrollToCurrentClock(proxy)
                     }
                     .onChange(of: settingsStore.popoverSize) {
@@ -72,17 +68,38 @@ struct DayTimelineView: View {
         model.dayEvents.filter(\.isAllDay).sortedForDisplay()
     }
 
-    private func hourAnchorID(_ hour: Int) -> String {
-        "hour-\(hour)"
+    private func currentClockAnchorY(hourHeight: CGFloat, timelineHeight: CGFloat) -> CGFloat {
+        let minutes = DateHelpers.localWallClockMinutes(for: Date()).clamped(to: 0...1_440.0)
+        return (CGFloat(minutes / 60) * hourHeight).clamped(to: 0...max(0, timelineHeight - 1))
     }
 
     private func scrollToCurrentClock(_ proxy: ScrollViewProxy) {
-        let hour = Calendar.current.component(.hour, from: Date()).clamped(to: 0...23)
         DispatchQueue.main.async {
-            withAnimation(.easeOut(duration: 0.2)) {
-                proxy.scrollTo(hourAnchorID(hour), anchor: .center)
-            }
+            proxy.scrollTo(currentClockAnchorID, anchor: .center)
         }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+            proxy.scrollTo(currentClockAnchorID, anchor: .center)
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+            proxy.scrollTo(currentClockAnchorID, anchor: .center)
+        }
+    }
+}
+
+private struct CurrentClockScrollAnchor: View {
+    var y: CGFloat
+    var id: String
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Color.clear
+                .frame(height: y)
+            Color.clear
+                .frame(width: 1, height: 1)
+                .id(id)
+            Spacer(minLength: 0)
+        }
+        .allowsHitTesting(false)
     }
 }
 

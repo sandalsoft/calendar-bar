@@ -11,6 +11,7 @@ final class AppModel: ObservableObject {
     @Published var isLoading = false
     @Published var selectedEvent: CalendarEvent?
     @Published var settingsError: String?
+    @Published var timelineScrollRequest = 0
 
     let settingsStore: SettingsStore
 
@@ -91,16 +92,30 @@ final class AppModel: ObservableObject {
 
     func navigateDay(by value: Int) {
         selectedDay = Calendar.current.date(byAdding: .day, value: value, to: selectedDay) ?? selectedDay
-        Task { await refreshVisibleDay() }
+        Task {
+            await refreshVisibleDay()
+            requestTimelineScrollToCurrentClock()
+        }
     }
 
     func goToToday() {
         selectedDay = Date()
-        Task { await refreshVisibleDay() }
+        Task {
+            await refreshVisibleDay()
+            requestTimelineScrollToCurrentClock()
+        }
+    }
+
+    func requestTimelineScrollToCurrentClock() {
+        timelineScrollRequest += 1
     }
 
     func selectEvent(_ event: CalendarEvent) {
         selectedEvent = event
+    }
+
+    func quitApp() {
+        NSApp.terminate(nil)
     }
 
     func setCalendar(_ calendar: CalendarDisplay, visible: Bool) {

@@ -1,4 +1,5 @@
 import AppKit
+import ServiceManagement
 import SwiftUI
 
 @MainActor
@@ -9,8 +10,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private lazy var appModel = AppModel(calendarStore: calendarStore, settingsStore: settingsStore)
     private lazy var resizeController = PopoverResizeController(settingsStore: settingsStore)
     private let popover = NSPopover()
+    private lazy var statusContextMenu: NSMenu = {
+        let menu = NSMenu()
+        let quitItem = NSMenuItem(title: "Quit CalBar", action: #selector(quitApp(_:)), keyEquivalent: "q")
+        quitItem.target = self
+        menu.addItem(quitItem)
+        return menu
+    }()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        if handleCommandLineMode() {
+            return
+        }
+
         NSApp.setActivationPolicy(.accessory)
         configureStatusItem()
         configurePopover()
@@ -27,6 +39,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         item.button?.target = self
         item.button?.action = #selector(togglePopover(_:))
+        item.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
         statusItem = item
         renderStatusItem()
     }
@@ -52,6 +65,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     }
 
     @objc private func togglePopover(_ sender: Any?) {
+        if let event = NSApp.currentEvent, event.type == .rightMouseUp, let button = statusItem?.button {
+            showStatusContextMenu(from: button, event: event)
+            return
+        }
+
         if popover.isShown {
             popover.performClose(sender)
         } else {
@@ -64,8 +82,75 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         popover.contentSize = settingsStore.popoverSize
         popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
         popover.contentViewController?.view.window?.makeKey()
+        appModel.requestTimelineScrollToCurrentClock()
         Task {
             await appModel.refreshAll()
+            appModel.requestTimelineScrollToCurrentClock()
+        }
+    }
+
+    private func showStatusContextMenu(from button: NSStatusBarButton, event: NSEvent) {
+        NSMenu.popUpContextMenu(statusContextMenu, with: event, for: button)
+    }
+
+    @objc private func quitApp(_ sender: Any?) {
+        NSApp.terminate(sender)
+    }
+
+    private func handleCommandLineMode() -> Bool {
+        let arguments = Set(CommandLine.arguments.dropFirst())
+
+        if arguments.contains("--enable-launch-at-login") {
+            do {
+                if SMAppService.mainApp.status != .enabled {
+                    try SMAppService.mainApp.register()
+                }
+                print("Launch at login: \(launchAtLoginStatusDescription())")
+                NSApp.terminate(nil)
+                return true
+            } catch {
+                fputs("Failed to enable launch at login: \(error.localizedDescription)\n", stderr)
+                NSApp.terminate(nil)
+                return true
+            }
+        }
+
+        if arguments.contains("--disable-launch-at-login") {
+            do {
+                if SMAppService.mainApp.status == .enabled || SMAppService.mainApp.status == .requiresApproval {
+                    try SMAppService.mainApp.unregister()
+                }
+                print("Launch at login: \(launchAtLoginStatusDescription())")
+                NSApp.terminate(nil)
+                return true
+            } catch {
+                fputs("Failed to disable launch at login: \(error.localizedDescription)\n", stderr)
+                NSApp.terminate(nil)
+                return true
+            }
+        }
+
+        if arguments.contains("--launch-at-login-status") {
+            print("Launch at login: \(launchAtLoginStatusDescription())")
+            NSApp.terminate(nil)
+            return true
+        }
+
+        return false
+    }
+
+    private func launchAtLoginStatusDescription() -> String {
+        switch SMAppService.mainApp.status {
+        case .enabled:
+            return "enabled"
+        case .notRegistered:
+            return "not registered"
+        case .requiresApproval:
+            return "requires approval in System Settings"
+        case .notFound:
+            return "not found"
+        @unknown default:
+            return "unknown"
         }
     }
 }

@@ -74,8 +74,16 @@ make test                       # Run unit tests
 make run                        # Build and launch CalBar
 make kill                       # Quit any running CalBar process
 make app-path                   # Print the built app path
+make deploy                     # Copy CalBar.app to /Applications
+make launch-at-startup          # Enable CalBar at login
+make disable-launch-at-login    # Disable CalBar at login
+make launch-at-login-status     # Print launch-at-login status
 make reset-calendar-permissions # Reset the calendar permission prompt
 ```
+
+`make deploy` builds the current configuration, copies the app to `/Applications/CalBar.app`, and refreshes Launch Services. Override the destination with `DEPLOY_PATH=/path/to/CalBar.app`.
+
+`make launch-at-startup` uses the same `SMAppService.mainApp` path as the Settings toggle. If macOS reports that approval is required, open **System Settings → General → Login Items & Extensions** and approve CalBar.
 
 ## Project layout
 

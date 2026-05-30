@@ -53,6 +53,15 @@ struct SettingsSheetView: View {
                     .font(.caption)
                     .foregroundStyle(.red)
             }
+
+            Divider()
+
+            HStack {
+                Spacer()
+                Button("Quit CalBar", role: .destructive) {
+                    model.quitApp()
+                }
+            }
         }
         .padding(20)
     }
