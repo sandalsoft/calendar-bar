@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="CalBar/Resources/AppIcon.png" alt="CalBar app icon" width="128" height="128" />
+</p>
+
 # CalBar
 
 CalBar is a native macOS menu bar app that shows your day as a scrollable timeline. It reads calendars from Calendar.app via EventKit and displays timed events in a resizable popover. The menu bar title can show your next upcoming event.
