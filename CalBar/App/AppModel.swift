@@ -16,6 +16,7 @@ final class AppModel: ObservableObject {
     let settingsStore: SettingsStore
 
     var statusItemNeedsUpdate: (() -> Void)?
+    var quitRequested: (() -> Void)?
 
     private let calendarStore: CalendarStore
     private var minuteTimer: Timer?
@@ -68,23 +69,12 @@ final class AppModel: ObservableObject {
         }
 
         let now = Date()
-        let horizonDays = 30
-        let windowDays = 3
-        var windowStart = now
-        var nextEvent: CalendarEvent?
-
-        while windowStart < Calendar.current.date(byAdding: .day, value: horizonDays, to: now)! {
-            let windowEnd = Calendar.current.date(byAdding: .day, value: windowDays, to: windowStart)!
-            let events = calendarStore.events(from: windowStart, to: windowEnd, visibleCalendarIDs: visibleCalendarIDs)
-            if let candidate = StatusItemModel.nextEvent(in: events, now: now, visibleCalendarIDs: visibleCalendarIDs) {
-                nextEvent = candidate
-                break
-            }
-            windowStart = windowEnd
-        }
+        let events = calendarStore.eventsForDay(now, visibleCalendarIDs: visibleCalendarIDs)
+        let nextEvent = StatusItemModel.nextEvent(in: events, now: now, visibleCalendarIDs: visibleCalendarIDs)
+        let statusTitle = nextEvent?.title ?? StatusItemModel.noMoreEventsTitle()
 
         statusItemTitle = StatusItemModel.truncatedTitle(
-            for: nextEvent,
+            statusTitle,
             maxLength: settingsStore.maxMenuBarTitleLength
         )
         statusItemNeedsUpdate?()
@@ -115,7 +105,11 @@ final class AppModel: ObservableObject {
     }
 
     func quitApp() {
-        NSApp.terminate(nil)
+        if let quitRequested {
+            quitRequested()
+        } else {
+            NSApp.terminate(nil)
+        }
     }
 
     func setCalendar(_ calendar: CalendarDisplay, visible: Bool) {

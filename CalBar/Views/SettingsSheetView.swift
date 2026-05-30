@@ -59,7 +59,10 @@ struct SettingsSheetView: View {
             HStack {
                 Spacer()
                 Button("Quit CalBar", role: .destructive) {
-                    model.quitApp()
+                    dismiss()
+                    DispatchQueue.main.async {
+                        model.quitApp()
+                    }
                 }
             }
         }

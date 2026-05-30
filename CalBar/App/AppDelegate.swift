@@ -29,6 +29,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         appModel.statusItemNeedsUpdate = { [weak self] in
             self?.renderStatusItem()
         }
+        appModel.quitRequested = { [weak self] in
+            self?.quitApp(nil)
+        }
         Task {
             await appModel.start()
             renderStatusItem()
@@ -58,10 +61,77 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
     private func renderStatusItem() {
         guard let button = statusItem?.button else { return }
-        button.image = NSImage(systemSymbolName: "calendar", accessibilityDescription: "CalBar")
+        button.image = calendarStatusImage(for: Date())
         button.imagePosition = .imageLeading
         button.title = appModel.statusItemTitle.map { " \($0)" } ?? ""
         button.toolTip = appModel.statusItemTitle.map { "CalBar: \($0)" } ?? "CalBar"
+    }
+
+    private func calendarStatusImage(for date: Date) -> NSImage {
+        let imageSize = NSSize(width: 22, height: 22)
+        let day = String(Calendar.current.component(.day, from: date))
+
+        let image = NSImage(size: imageSize, flipped: false) { _ in
+            NSGraphicsContext.current?.imageInterpolation = .high
+
+            let bodyRect = NSRect(x: 1.25, y: 1.1, width: 19.5, height: 19.8)
+            let bodyPath = NSBezierPath(roundedRect: bodyRect, xRadius: 4.6, yRadius: 4.6)
+            let bodyTop = NSColor(calibratedRed: 0.18, green: 0.59, blue: 0.82, alpha: 1)
+            let bodyBottom = NSColor(calibratedRed: 0.12, green: 0.43, blue: 0.66, alpha: 1)
+            NSGradient(starting: bodyBottom, ending: bodyTop)?.draw(in: bodyPath, angle: 90)
+
+            NSColor.black.withAlphaComponent(0.24).setStroke()
+            bodyPath.lineWidth = 0.75
+            bodyPath.stroke()
+
+            let highlightPath = NSBezierPath(
+                roundedRect: bodyRect.insetBy(dx: 0.55, dy: 0.55),
+                xRadius: 4.05,
+                yRadius: 4.05
+            )
+            NSColor.white.withAlphaComponent(0.18).setStroke()
+            highlightPath.lineWidth = 0.5
+            highlightPath.stroke()
+
+            let pageRect = NSRect(x: 5.05, y: 4.25, width: 11.9, height: 12.9)
+            let pagePath = NSBezierPath(roundedRect: pageRect, xRadius: 1.9, yRadius: 1.9)
+            NSColor.white.setFill()
+            pagePath.fill()
+
+            NSGraphicsContext.saveGraphicsState()
+            pagePath.addClip()
+            let pageBodyRect = NSRect(
+                x: pageRect.minX + 0.82,
+                y: pageRect.minY + 0.82,
+                width: pageRect.width - 1.64,
+                height: pageRect.height - 4.1
+            )
+            NSColor(calibratedRed: 0.15, green: 0.50, blue: 0.73, alpha: 1).setFill()
+            pageBodyRect.fill()
+            NSGraphicsContext.restoreGraphicsState()
+
+            let font = NSFont.monospacedDigitSystemFont(ofSize: day.count == 1 ? 9.6 : 8, weight: .semibold)
+            let attributes: [NSAttributedString.Key: Any] = [
+                .font: font,
+                .foregroundColor: NSColor.white
+            ]
+            let attributedDay = NSAttributedString(string: day, attributes: attributes)
+            let textSize = attributedDay.size()
+            let pageBodyCenterY = pageBodyRect.midY - 0.15
+            let textRect = NSRect(
+                x: pageBodyRect.midX - (textSize.width / 2),
+                y: pageBodyCenterY - (textSize.height / 2),
+                width: textSize.width,
+                height: textSize.height
+            )
+            attributedDay.draw(in: textRect)
+
+            return true
+        }
+
+        image.accessibilityDescription = "CalBar"
+        image.isTemplate = false
+        return image
     }
 
     @objc private func togglePopover(_ sender: Any?) {
@@ -94,7 +164,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     }
 
     @objc private func quitApp(_ sender: Any?) {
-        NSApp.terminate(sender)
+        popover.performClose(sender)
+        DispatchQueue.main.async {
+            NSApp.terminate(nil)
+        }
     }
 
     private func handleCommandLineMode() -> Bool {
