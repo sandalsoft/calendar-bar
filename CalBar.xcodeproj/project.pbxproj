@@ -1,0 +1,565 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		010000000000000000000001 /* CalBarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000001 /* CalBarApp.swift */; };
+		010000000000000000000002 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000002 /* AppDelegate.swift */; };
+		010000000000000000000003 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000003 /* AppModel.swift */; };
+		010000000000000000000004 /* PopoverResizeController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000004 /* PopoverResizeController.swift */; };
+		010000000000000000000005 /* CalendarModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000005 /* CalendarModels.swift */; };
+		010000000000000000000006 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000006 /* AppConstants.swift */; };
+		010000000000000000000007 /* DateHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000007 /* DateHelpers.swift */; };
+		010000000000000000000008 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000008 /* SettingsStore.swift */; };
+		010000000000000000000009 /* CalendarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000009 /* CalendarStore.swift */; };
+		01000000000000000000000A /* StatusItemModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02000000000000000000000A /* StatusItemModel.swift */; };
+		01000000000000000000000B /* TimelineLayoutEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02000000000000000000000B /* TimelineLayoutEngine.swift */; };
+		01000000000000000000000C /* Color+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02000000000000000000000C /* Color+Hex.swift */; };
+		01000000000000000000000D /* PopoverRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02000000000000000000000D /* PopoverRootView.swift */; };
+		01000000000000000000000E /* CalendarChecklistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02000000000000000000000E /* CalendarChecklistView.swift */; };
+		01000000000000000000000F /* SettingsSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02000000000000000000000F /* SettingsSheetView.swift */; };
+		010000000000000000000010 /* DayTimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000010 /* DayTimelineView.swift */; };
+		010000000000000000000011 /* EventDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000011 /* EventDetailView.swift */; };
+		010000000000000000000012 /* TimelineLayoutEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000012 /* TimelineLayoutEngineTests.swift */; };
+		010000000000000000000013 /* StatusItemModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000013 /* StatusItemModelTests.swift */; };
+		010000000000000000000014 /* CalendarIdentityMatcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000014 /* CalendarIdentityMatcherTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		030000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 090000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 060000000000000000000001;
+			remoteInfo = CalBar;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		020000000000000000000001 /* CalBarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalBarApp.swift; sourceTree = "<group>"; };
+		020000000000000000000002 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		020000000000000000000003 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		020000000000000000000004 /* PopoverResizeController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverResizeController.swift; sourceTree = "<group>"; };
+		020000000000000000000005 /* CalendarModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarModels.swift; sourceTree = "<group>"; };
+		020000000000000000000006 /* AppConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConstants.swift; sourceTree = "<group>"; };
+		020000000000000000000007 /* DateHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateHelpers.swift; sourceTree = "<group>"; };
+		020000000000000000000008 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		020000000000000000000009 /* CalendarStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarStore.swift; sourceTree = "<group>"; };
+		02000000000000000000000A /* StatusItemModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemModel.swift; sourceTree = "<group>"; };
+		02000000000000000000000B /* TimelineLayoutEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineLayoutEngine.swift; sourceTree = "<group>"; };
+		02000000000000000000000C /* Color+Hex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Hex.swift"; sourceTree = "<group>"; };
+		02000000000000000000000D /* PopoverRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverRootView.swift; sourceTree = "<group>"; };
+		02000000000000000000000E /* CalendarChecklistView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarChecklistView.swift; sourceTree = "<group>"; };
+		02000000000000000000000F /* SettingsSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheetView.swift; sourceTree = "<group>"; };
+		020000000000000000000010 /* DayTimelineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayTimelineView.swift; sourceTree = "<group>"; };
+		020000000000000000000011 /* EventDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventDetailView.swift; sourceTree = "<group>"; };
+		020000000000000000000012 /* TimelineLayoutEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineLayoutEngineTests.swift; sourceTree = "<group>"; };
+		020000000000000000000013 /* StatusItemModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemModelTests.swift; sourceTree = "<group>"; };
+		020000000000000000000014 /* CalendarIdentityMatcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarIdentityMatcherTests.swift; sourceTree = "<group>"; };
+		020000000000000000000015 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		020000000000000000000016 /* CalBar.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CalBar.entitlements; sourceTree = "<group>"; };
+		020000000000000000000017 /* CalBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CalBar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		020000000000000000000018 /* CalBarTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CalBarTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		040000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		040000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		050000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				050000000000000000000002 /* CalBar */,
+				050000000000000000000009 /* CalBarTests */,
+				05000000000000000000000A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		050000000000000000000002 /* CalBar */ = {
+			isa = PBXGroup;
+			children = (
+				020000000000000000000001 /* CalBarApp.swift */,
+				050000000000000000000003 /* App */,
+				050000000000000000000004 /* Models */,
+				050000000000000000000005 /* Services */,
+				050000000000000000000006 /* Layout */,
+				050000000000000000000007 /* Views */,
+				050000000000000000000008 /* Resources */,
+			);
+			path = CalBar;
+			sourceTree = "<group>";
+		};
+		050000000000000000000003 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				020000000000000000000002 /* AppDelegate.swift */,
+				020000000000000000000003 /* AppModel.swift */,
+				020000000000000000000004 /* PopoverResizeController.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		050000000000000000000004 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				020000000000000000000005 /* CalendarModels.swift */,
+				020000000000000000000006 /* AppConstants.swift */,
+				020000000000000000000007 /* DateHelpers.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		050000000000000000000005 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				020000000000000000000008 /* SettingsStore.swift */,
+				020000000000000000000009 /* CalendarStore.swift */,
+				02000000000000000000000A /* StatusItemModel.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		050000000000000000000006 /* Layout */ = {
+			isa = PBXGroup;
+			children = (
+				02000000000000000000000B /* TimelineLayoutEngine.swift */,
+			);
+			path = Layout;
+			sourceTree = "<group>";
+		};
+		050000000000000000000007 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				02000000000000000000000C /* Color+Hex.swift */,
+				02000000000000000000000D /* PopoverRootView.swift */,
+				02000000000000000000000E /* CalendarChecklistView.swift */,
+				02000000000000000000000F /* SettingsSheetView.swift */,
+				020000000000000000000010 /* DayTimelineView.swift */,
+				020000000000000000000011 /* EventDetailView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		050000000000000000000008 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				020000000000000000000015 /* Info.plist */,
+				020000000000000000000016 /* CalBar.entitlements */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		050000000000000000000009 /* CalBarTests */ = {
+			isa = PBXGroup;
+			children = (
+				020000000000000000000012 /* TimelineLayoutEngineTests.swift */,
+				020000000000000000000013 /* StatusItemModelTests.swift */,
+				020000000000000000000014 /* CalendarIdentityMatcherTests.swift */,
+			);
+			path = CalBarTests;
+			sourceTree = "<group>";
+		};
+		05000000000000000000000A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				020000000000000000000017 /* CalBar.app */,
+				020000000000000000000018 /* CalBarTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		060000000000000000000001 /* CalBar */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 080000000000000000000002 /* Build configuration list for PBXNativeTarget "CalBar" */;
+			buildPhases = (
+				070000000000000000000001 /* Sources */,
+				040000000000000000000001 /* Frameworks */,
+				070000000000000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CalBar;
+			productName = CalBar;
+			productReference = 020000000000000000000017 /* CalBar.app */;
+			productType = "com.apple.product-type.application";
+		};
+		060000000000000000000002 /* CalBarTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 080000000000000000000003 /* Build configuration list for PBXNativeTarget "CalBarTests" */;
+			buildPhases = (
+				070000000000000000000003 /* Sources */,
+				040000000000000000000002 /* Frameworks */,
+				070000000000000000000004 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				030000000000000000000002 /* PBXTargetDependency */,
+			);
+			name = CalBarTests;
+			productName = CalBarTests;
+			productReference = 020000000000000000000018 /* CalBarTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		090000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2650;
+				LastUpgradeCheck = 2650;
+				TargetAttributes = {
+					060000000000000000000001 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					060000000000000000000002 = {
+						CreatedOnToolsVersion = 26.5;
+						TestTargetID = 060000000000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = 080000000000000000000001 /* Build configuration list for PBXProject "CalBar" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 050000000000000000000001;
+			productRefGroup = 05000000000000000000000A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				060000000000000000000001 /* CalBar */,
+				060000000000000000000002 /* CalBarTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		070000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		070000000000000000000004 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		070000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				010000000000000000000001 /* CalBarApp.swift in Sources */,
+				010000000000000000000002 /* AppDelegate.swift in Sources */,
+				010000000000000000000003 /* AppModel.swift in Sources */,
+				010000000000000000000004 /* PopoverResizeController.swift in Sources */,
+				010000000000000000000005 /* CalendarModels.swift in Sources */,
+				010000000000000000000006 /* AppConstants.swift in Sources */,
+				010000000000000000000007 /* DateHelpers.swift in Sources */,
+				010000000000000000000008 /* SettingsStore.swift in Sources */,
+				010000000000000000000009 /* CalendarStore.swift in Sources */,
+				01000000000000000000000A /* StatusItemModel.swift in Sources */,
+				01000000000000000000000B /* TimelineLayoutEngine.swift in Sources */,
+				01000000000000000000000C /* Color+Hex.swift in Sources */,
+				01000000000000000000000D /* PopoverRootView.swift in Sources */,
+				01000000000000000000000E /* CalendarChecklistView.swift in Sources */,
+				01000000000000000000000F /* SettingsSheetView.swift in Sources */,
+				010000000000000000000010 /* DayTimelineView.swift in Sources */,
+				010000000000000000000011 /* EventDetailView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		070000000000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				010000000000000000000012 /* TimelineLayoutEngineTests.swift in Sources */,
+				010000000000000000000013 /* StatusItemModelTests.swift in Sources */,
+				010000000000000000000014 /* CalendarIdentityMatcherTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		030000000000000000000002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 060000000000000000000001 /* CalBar */;
+			targetProxy = 030000000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0A0000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		0A0000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		0A0000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_ENTITLEMENTS = CalBar/Resources/CalBar.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CalBar/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.eric.CalBar;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		0A0000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_ENTITLEMENTS = CalBar/Resources/CalBar.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CalBar/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.eric.CalBar;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		0A0000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.eric.CalBarTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CalBar.app/Contents/MacOS/CalBar";
+			};
+			name = Debug;
+		};
+		0A0000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.eric.CalBarTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CalBar.app/Contents/MacOS/CalBar";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		080000000000000000000001 /* Build configuration list for PBXProject "CalBar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0A0000000000000000000001 /* Debug */,
+				0A0000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		080000000000000000000002 /* Build configuration list for PBXNativeTarget "CalBar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0A0000000000000000000003 /* Debug */,
+				0A0000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		080000000000000000000003 /* Build configuration list for PBXNativeTarget "CalBarTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0A0000000000000000000005 /* Debug */,
+				0A0000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 090000000000000000000001 /* Project object */;
+}
