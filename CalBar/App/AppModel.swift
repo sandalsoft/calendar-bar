@@ -71,10 +71,9 @@ final class AppModel: ObservableObject {
         let now = Date()
         let events = calendarStore.eventsForDay(now, visibleCalendarIDs: visibleCalendarIDs)
         let nextEvent = StatusItemModel.nextEvent(in: events, now: now, visibleCalendarIDs: visibleCalendarIDs)
-        let statusTitle = nextEvent?.title ?? StatusItemModel.noMoreEventsTitle()
 
         statusItemTitle = StatusItemModel.truncatedTitle(
-            statusTitle,
+            for: nextEvent,
             maxLength: settingsStore.maxMenuBarTitleLength
         )
         statusItemNeedsUpdate?()

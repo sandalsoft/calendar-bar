@@ -34,13 +34,9 @@ final class StatusItemModelTests: XCTestCase {
         let item = event("Orthodontist Appointment", offset: 100, isAllDay: false, status: .normal, calendarID: "visible")
 
         XCTAssertEqual(StatusItemModel.truncatedTitle(for: item, maxLength: 8), "Orthodo…")
-        XCTAssertEqual(StatusItemModel.truncatedTitle("Free time", maxLength: 5), "Free…")
+        XCTAssertEqual(StatusItemModel.truncatedTitle("Graduation setup", maxLength: 5), "Grad…")
         XCTAssertNil(StatusItemModel.truncatedTitle(for: item, maxLength: 0))
-    }
-
-    func testNoMoreEventsTitles() {
-        XCTAssertEqual(StatusItemModel.noMoreEventsTitles.count, 10)
-        XCTAssertTrue(StatusItemModel.noMoreEventsTitles.contains(StatusItemModel.noMoreEventsTitle()))
+        XCTAssertNil(StatusItemModel.truncatedTitle(for: nil, maxLength: 20))
     }
 
     private func event(
